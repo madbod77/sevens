@@ -4,9 +4,9 @@
 //   Sliding Number, Progressive Blur — ibelick, https://21st.dev/@ibelick (ibelick/motion-primitives)
 export const PRICE = 177;
 export const COLORS = {
-  chalk: { name: 'Chalk', tone: 'light', world: ['#d3d5d7', '#a2a5a9'], mark: '#101011', ink: '#0b0b0c', sw: '#eceae6', parts: {} },
-  soot: { name: 'Soot', tone: 'dark', world: ['#47494d', '#16171a'], mark: '#e4e3e0', ink: '#e9e8e5', sw: '#1d1d1f', parts: { upper: '#29292b', tongue: '#29292b', toe: '#333335', laces: '#1f1f21', lining: '#19191a', midsole: '#2b2b2d', outsole: '#3c3c40' } },
-  cherry: { name: 'Cherry', tone: 'dark', world: ['#7d1526', '#2f050c'], mark: '#f0e2dd', ink: '#f0e2dd', sw: '#6d1220', parts: { upper: '#560c18', tongue: '#560c18', toe: '#64131f', laces: '#4c0a14', lining: '#33070d', midsole: '#5a0e1a', outsole: '#4a1019' } }
+  chalk: { name: 'Chalk', tone: 'light', world: ['#d3d5d7', '#a2a5a9'], mark: '#101011', ink: '#0b0b0c', sw: '#eceae6', parts: { upper: ['#f4f1eb', .55], tongue: ['#f4f1eb', .55], toe: ['#e2d9cb', .5], laces: ['#f8f6f1', .6], lining: ['#bd8f60', .35], last: '#cdb28c', insole: '#945a2c', cork: '#b08052', foam: '#dccfb4', midsole: '#f1eee8', seven1: '#f1eee8', seven2: '#f1eee8', outsole: '#4b4a49' } },
+  soot: { name: 'Soot', tone: 'dark', world: ['#47494d', '#16171a'], mark: '#e4e3e0', ink: '#e9e8e5', sw: '#1d1d1f', parts: { upper: ['#2a2a2d', .8], tongue: ['#2a2a2d', .8], toe: ['#38383b', .7], laces: ['#1f1f21', .8], lining: ['#a8764a', .4], last: '#8a6a48', insole: '#945a2c', cork: '#b08052', foam: '#4a4a4d', midsole: '#2c2c2f', seven1: '#ece9e3', seven2: '#ece9e3', outsole: '#19191b' } },
+  cherry: { name: 'Cherry', tone: 'dark', world: ['#7d1526', '#2f050c'], mark: '#f0e2dd', ink: '#f0e2dd', sw: '#6d1220', parts: { upper: ['#5e0d1b', .8], tongue: ['#5e0d1b', .8], toe: ['#701827', .7], laces: ['#520b17', .8], lining: ['#dcc3a2', .4], last: '#c2a27c', insole: '#a87443', cork: '#b08052', foam: '#8a2a38', midsole: '#64101e', seven1: '#efe3d6', seven2: '#efe3d6', outsole: '#2a070d' } }
 };
 export const state = { color: 'chalk', size: 42, bag: [] };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -31,8 +31,8 @@ function slide(el, str) {
   if (!n) { el.textContent = ''; sr = Object.assign(document.createElement('span'), { className: 'sr' }); n = document.createElement('span'); n.className = 'sn'; n.ariaHidden = 'true'; el.append(sr, n); }
   sr.textContent = str; const shape = str.replace(/\d/g, '0');
   if (n.dataset.s !== shape) { n.dataset.s = shape; n.replaceChildren(...[...str].map(c => { const s = document.createElement('span'); if (/\d/.test(c)) { s.className = 'd'; const k = document.createElement('span'); k.append(...Array.from({ length: 10 }, (_, i) => Object.assign(document.createElement('b'), { textContent: i }))); s.append(k); } else s.textContent = c; return s; })); n.offsetWidth; }
-  const fs = parseFloat(getComputedStyle(n).fontSize) || 16; // each column is as wide as the digit it shows
-  [...str].forEach((c, i) => { if (!/\d/.test(c)) return; const d = n.children[i], w = d.firstChild.children[+c].offsetWidth; d.style.setProperty('--n', c); d.style.setProperty('--w', w ? (w / fs + .004).toFixed(3) + 'em' : 'auto'); });
+  const st = getComputedStyle(n), fs = parseFloat(st.fontSize) || 16, ls = Math.max(0, -parseFloat(st.letterSpacing) || 0) / fs; // each column is as wide as the digit it shows
+  [...str].forEach((c, i) => { if (!/\d/.test(c)) return; const d = n.children[i], w = d.firstChild.children[+c].offsetWidth; d.style.setProperty('--n', c); d.style.setProperty('--w', w ? (w / fs + .004 + ls).toFixed(3) + 'em' : 'auto'); d.style.marginRight = -ls.toFixed(3) + 'em'; /* tight tracking must not cut the digit */ });
 }
 
 export function initUI({ reduced }) {
@@ -57,7 +57,7 @@ export function initUI({ reduced }) {
   const ftr = $('footer');
   ui.frame = (TT, T) => {
     for (const x of timed) { const on = TT >= x.a && TT < x.b; if (x.on !== on) { x.on = on; x.e.classList.toggle('on', on); if (x.e === nameEl) nameEl.dataset.seen = on ? 1 : ''; } }
-    const t = T < .735 || TT < .05 ? 'dark' : T < 4.06 ? 'light' : T < 4.83 ? 'dark' : COLORS[state.color].tone; if (t !== tone) root.dataset.tone = tone = t;
+    const t = T < 4.06 ? 'light' : T < 4.83 ? 'dark' : COLORS[state.color].tone; if (t !== tone) root.dataset.tone = tone = t;
     const a = T < .9 ? 0 : Math.min(5, Math.floor(T + (T > 4.5 ? .17 : .08))); if (a !== act) { act = a; links.forEach(l => l.toggleAttribute('aria-current', +l.dataset.go === a)); root.dataset.scene = a; }
     const w = Math.min(5, Math.floor(T)); if (w !== now) { now = w; acts.forEach((e, i) => e.classList.toggle('now', i === w)); }
     const away = T > 5 && ftr.getBoundingClientRect().top < innerHeight * .86; if (away !== ui.away) { ui.away = away; root.classList.toggle('away', away); }
