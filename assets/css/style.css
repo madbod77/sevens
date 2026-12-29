@@ -78,7 +78,7 @@ html[data-tone=dark] .nav nav,html[data-tone=dark] #openbag{background:rgb(17 17
 
 .side{position:absolute;left:var(--edge);top:50%;width:min(27rem,34vw);transform:translateY(-50%)}
 .side p{margin-top:1.5rem;font-size:clamp(1.0625rem,1.25vw,1.2rem)}
-.heel .side{top:42%}.heel dl{display:flex;gap:2.4rem;margin-top:2.2rem}.heel dt{font-size:1rem}.heel dd{font-size:1.5rem;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.heel .side{top:42%;width:min(25rem,26.5vw)}.heel dl{display:flex;gap:2.4rem;margin-top:2.2rem}.heel dt{font-size:1rem}.heel dd{font-size:1.5rem;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
 .turn{position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline-offset:-10px}.turn.held{cursor:grabbing}
 .layers .side{pointer-events:none}.layers h2{white-space:nowrap}.side .plan{margin-top:.7rem;font-size:1.125rem}.layers ul{margin-top:1.3rem}
 .layers li button{display:flex;align-items:baseline;gap:.7rem;width:100%;min-height:46px;padding:9px 0;text-align:left;letter-spacing:-.02em;transition:opacity .25s,transform .35s var(--out)}
