@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-tone="dark" data-scene="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sevens by madbod.77: a sneaker that stands on two sevens</title>
+<meta name="description" content="A sneaker whose heel stands on the two sevens of the madbod.77 logo. Scroll through its step, take it apart and fly through the sole into a film.">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://madbod77.github.io/sevens/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sevens by madbod.77">
+<meta property="og:description" content="A sneaker whose heel stands on two sevens. In 3D, with a film and seven parts to pull apart.">
+<meta property="og:image" content="https://madbod77.github.io/sevens/og.jpg">
+<meta property="og:url" content="https://madbod77.github.io/sevens/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/sevens-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="modulepreload" href="assets/app.js">
+<script>document.documentElement.classList.add('js','gl');addEventListener('DOMContentLoaded',()=>{if(innerWidth/innerHeight<.9)document.getElementById('film').poster='assets/img/film-poster-m.webp'})</script>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to color and size</a>
+<canvas id="gl" aria-hidden="true"></canvas><div class="probe" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="madbod.77, back to top"><svg viewBox="17 23 84 78" aria-hidden="true"><path fill="currentColor" d="M17 23H98.67A2.6 2.6 0 0 1 100.97 26.82L61.5 101H51.2L88.22 31.2H17ZM17 37.8H77L43.5 101H33.3L62.46 46H17Z"/></svg></a>
+  <nav aria-label="Sections"><a href="#step" data-go="1" data-swap>Step</a><a href="#heel" data-go="2" data-swap>Heel</a><a href="#parts-act" data-go="3" data-swap>Parts</a><a href="#film-act" data-go="4" data-swap>Film</a></nav>
+  <a class="get" href="#choose" data-go="5">Choose</a>
+  <button id="openbag" type="button" aria-label="Bag, empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l1 11.5h-15z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span data-count hidden>0</span></button>
+</header>
+
+<main>
+<section class="act hero" id="top" data-act>
+  <div class="pin">
+    <img class="still" src="assets/img/still-hero.webp" alt="White Sevens sneaker in front of the glowing 77 sign" loading="lazy">
+    <div class="hero-t on" data-at="-1 .42">
+      <h1>Sevens</h1>
+      <p><span>The first sneaker by <b class="mb">madbod.77</b>.</span> <span>Its heel stands on two sevens,</span> <span>and every step comes back as an echo.</span></p>
+    </div>
+    <div class="buy glass on" data-at="-1 .4"><span><b>$177</b><small>design concept</small></span><a class="btn" href="#choose">Choose size</a></div>
+  </div>
+</section>
+
+<section class="act step" id="step" data-act>
+  <div class="pin">
+    <img class="still" src="assets/img/still-step.webp" alt="Seven phases of one step in Sevens" loading="lazy">
+    <h2 data-cut data-at=".765 1.87" class="cut">One step, shot&nbsp;seven&nbsp;times</h2>
+    <p class="count" data-at="1.0 1.87"><span id="capn" class="big">1</span><span id="cap">Foot still in the air</span></p>
+  </div>
+</section>
+
+<section class="act heel" id="heel" data-act>
+  <div class="pin">
+    <img class="still" src="assets/img/still-heel.webp" alt="The Sevens heel: two sevens with light showing through" loading="lazy">
+    <div class="side">
+      <h2 data-cut data-at="1.93 2.8" class="cut">The heel is the&nbsp;logo</h2>
+      <p class="fade lead" data-at="1.97 2.8">The two sevens of the <span class="mb">madbod.77</span> logo hold the shoe up. The top bar carries the foot, the slants pass its weight to the ground. The gaps between them are cut right through.</p>
+      <dl class="fade" data-at="2.03 2.8"><div><dt>heel</dt><dd>42 mm</dd></div><div><dt>toe</dt><dd>30 mm</dd></div><div><dt>openings</dt><dd>2</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section class="act layers" id="parts-act" data-act>
+  <div class="pin">
+    <img class="still" src="assets/img/still-layers.webp" alt="Sevens taken apart into seven parts" loading="lazy">
+    <div class="turn" data-turn tabindex="0" role="img" aria-label="3D model taken apart into seven parts. Turn it with the left and right arrow keys."></div>
+    <div class="side">
+      <h2 data-cut data-at="2.812 3.8" class="cut">Seven parts</h2>
+      <p class="plan fade" data-at="2.825 3.8">Planned materials</p>
+      <ul id="parts" class="fade" data-at="2.86 3.8" data-live><li><button type="button" data-part="laces" aria-pressed="false"><b>Laces</b><span>flat cotton</span></button></li><li><button type="button" data-part="tongue" aria-pressed="false"><b>Tongue</b><span>soft padding</span></button></li><li><button type="button" data-part="upper" aria-pressed="false"><b>Upper</b><span>smooth calfskin</span></button></li><li><button type="button" data-part="toe" aria-pressed="false"><b>Toe</b><span>nubuck</span></button></li><li><button type="button" data-part="lining" aria-pressed="false"><b>Lining</b><span>the same leather, thinner</span></button></li><li><button type="button" data-part="midsole" aria-pressed="false"><b>Midsole</b><span>one casting, two openings</span></button></li><li><button type="button" data-part="outsole" aria-pressed="false"><b>Outsole</b><span>smoke-gray rubber</span></button></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="act film" id="film-act" data-act>
+  <div class="pin">
+    <video id="film" muted loop playsinline preload="none" poster="assets/img/film-poster.webp"><source src="assets/video/film-m.mp4" type="video/mp4" media="(max-aspect-ratio: 9/10)"><source src="assets/video/film.mp4" type="video/mp4"></video>
+    <div class="pblur" data-at="4.2 4.7" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="sr">Film: a man in a mask with sleeping eyes walks over wet cobbles to a villa, climbs the steps, sits down and taps his heel on the stone twice.</p>
+    <div class="film-t" data-at="4.2 4.68" data-live>
+      <h2 data-cut data-at="4.2 4.68" class="cut">Sleepy got home at 7:07</h2>
+      <button id="sound" type="button" class="glass" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Turn sound on</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="act choose" id="choose" data-act>
+  <div class="pin">
+    <img class="still" src="assets/img/still-chalk.webp" alt="Sevens in Chalk" loading="lazy">
+    <div class="turn" data-turn tabindex="0" role="img" aria-label="3D model of the shoe. Turn it with the left and right arrow keys."></div>
+    <h2 id="cname" class="cut" data-at="4.855 9" aria-live="polite">Chalk</h2>
+    <p class="hint">Drag to turn it</p>
+    <form class="card glass" data-at="4.875 9" onsubmit="return false">
+      <p class="price"><b>$177</b><small>draft price, concept only</small></p>
+      <fieldset class="cols"><legend>Color</legend><label style="--c:#eceae6"><input type="radio" name="color" value="chalk" checked><span></span><em>Chalk</em></label><label style="--c:#1d1d1f"><input type="radio" name="color" value="soot"><span></span><em>Soot</em></label><label style="--c:#6d1220"><input type="radio" name="color" value="cherry"><span></span><em>Cherry</em></label></fieldset>
+      <fieldset class="sizes"><legend>EU size <span class="ft">foot up to <span id="foot">26.5</span> cm</span></legend><div><label><input type="radio" name="size" value="36"><span>36</span></label><label><input type="radio" name="size" value="37"><span>37</span></label><label><input type="radio" name="size" value="38"><span>38</span></label><label><input type="radio" name="size" value="39"><span>39</span></label><label><input type="radio" name="size" value="40"><span>40</span></label><label><input type="radio" name="size" value="41"><span>41</span></label><label><input type="radio" name="size" value="42" checked><span>42</span></label><label><input type="radio" name="size" value="43"><span>43</span></label><label><input type="radio" name="size" value="44"><span>44</span></label><label><input type="radio" name="size" value="45"><span>45</span></label><label><input type="radio" name="size" value="46"><span>46</span></label></div></fieldset>
+      <button id="add" class="btn wide" type="submit">Add to bag</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="echo" aria-hidden="true"><span>madbod.77</span><span>madbod.77</span><span>madbod.77</span><span>madbod.77</span></div>
+  <div class="foot">
+    <p>Sevens is a design concept for now. The model, stills and film were generated, the price is a draft, and nothing on this site takes payment.</p>
+    <ul><li><a href="https://www.instagram.com/madbod.77/" rel="noopener" class="mb">madbod.77 on Instagram</a></li><li><a href="https://github.com/madbod77/sevens" rel="noopener">Site code</a></li><li><a href="credits.html">Component credits</a></li></ul>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagt">
+  <div class="sheet">
+    <div class="top"><h2 id="bagt">Bag</h2><button id="closebag" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+    <div id="box" class="box" role="img" aria-label="Sevens box, drag to turn it"><div class="cube"><div class="f top"><svg viewBox="17 23 84 78" aria-hidden="true"><path fill="currentColor" d="M17 23H98.67A2.6 2.6 0 0 1 100.97 26.82L61.5 101H51.2L88.22 31.2H17ZM17 37.8H77L43.5 101H33.3L62.46 46H17Z"/></svg></div><div class="f front"><b>Sevens</b><span id="boxc">Chalk</span></div><div class="f right"><b id="boxs">42</b><span>EU</span></div><div class="f left"></div><div class="f back"></div><div class="f bottom"></div></div></div>
+    <ul id="items"></ul>
+    <p class="none">Nothing in here yet. <a id="tochoose" href="#choose">Choose a color and size</a>.</p>
+    <p class="sum"><span>Total</span><span>$<span id="total">0</span></span></p>
+    <p class="note">You can’t pay yet: the shoe is still a concept. If you want a real pair, say so on Instagram.</p>
+    <a class="btn wide mb" href="https://www.instagram.com/madbod.77/" rel="noopener">Message madbod.77</a>
+  </div>
+</dialog>
+<script type="module" src="assets/app.js" onerror="document.documentElement.classList.remove('gl')"></script>
+</body>
+</html>
