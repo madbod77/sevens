@@ -1,12 +1,12 @@
-// Sevens — everything that is not 3D: reveals, nav, colour and size, the bag with its box.
+// Sevens — everything that is not 3D: words, the baby monitor, colour and size, the bag with its box.
 // Behaviour of five components comes from 21st.dev (all MIT), rewritten without React:
 //   Vertical Cut Reveal, Letter 3D Swap, 3D CSS Box — Daniel Petho, https://21st.dev/@danielpetho (danielpetho/fancy)
 //   Sliding Number, Progressive Blur — ibelick, https://21st.dev/@ibelick (ibelick/motion-primitives)
 export const PRICE = 177;
 export const COLORS = {
-  chalk: { name: 'Chalk', tone: 'light', world: ['#d3d5d7', '#a2a5a9'], mark: '#101011', ink: '#0b0b0c', sw: '#eceae6', parts: { upper: ['#f4f1eb', .55], tongue: ['#f4f1eb', .55], toe: ['#e2d9cb', .5], laces: ['#f8f6f1', .6], lining: ['#bd8f60', .35], last: '#cdb28c', insole: '#945a2c', cork: '#b08052', foam: '#dccfb4', midsole: '#f1eee8', seven1: '#f1eee8', seven2: '#f1eee8', outsole: '#4b4a49' } },
-  soot: { name: 'Soot', tone: 'dark', world: ['#47494d', '#16171a'], mark: '#e4e3e0', ink: '#e9e8e5', sw: '#1d1d1f', parts: { upper: ['#2a2a2d', .8], tongue: ['#2a2a2d', .8], toe: ['#38383b', .7], laces: ['#1f1f21', .8], lining: ['#a8764a', .4], last: '#8a6a48', insole: '#945a2c', cork: '#b08052', foam: '#4a4a4d', midsole: '#2c2c2f', seven1: '#ece9e3', seven2: '#ece9e3', outsole: '#19191b' } },
-  cherry: { name: 'Cherry', tone: 'dark', world: ['#7d1526', '#2f050c'], mark: '#f0e2dd', ink: '#f0e2dd', sw: '#6d1220', parts: { upper: ['#5e0d1b', .8], tongue: ['#5e0d1b', .8], toe: ['#701827', .7], laces: ['#520b17', .8], lining: ['#dcc3a2', .4], last: '#c2a27c', insole: '#a87443', cork: '#b08052', foam: '#8a2a38', midsole: '#64101e', seven1: '#efe3d6', seven2: '#efe3d6', outsole: '#2a070d' } }
+  chalk: { name: 'Chalk', when: 'For leaving at 7:17 am', shot: 'day', mark: '#101011', ink: '#0b0b0c', sw: '#eceae6', parts: { upper: ['#f4f1eb', .55], tongue: ['#f4f1eb', .55], toe: ['#e2d9cb', .5], laces: ['#f8f6f1', .6], lining: ['#bd8f60', .35], last: '#cdb28c', insole: '#857060', cork: '#b08052', foam: '#dccfb4', midsole: '#f1eee8', seven1: '#c4a065', seven2: '#c4a065', outsole: '#2b2725' } },
+  soot: { name: 'Soot', when: 'For coming home at 3:17 am', shot: 'night', mark: '#e4e3e0', ink: '#e9e8e5', sw: '#1d1d1f', parts: { upper: ['#2a2a2d', .8], tongue: ['#2a2a2d', .8], toe: ['#38383b', .7], laces: ['#1f1f21', .8], lining: ['#a8764a', .4], last: '#8a6a48', insole: '#857060', cork: '#b08052', foam: '#4a4a4d', midsole: '#2c2c2f', seven1: '#c4a065', seven2: '#c4a065', outsole: '#19191b' } },
+  cherry: { name: 'Cherry', when: 'For going out at 7:17 pm', shot: 'dusk', mark: '#f0e2dd', ink: '#f0e2dd', sw: '#6d1220', parts: { upper: ['#5e0d1b', .8], tongue: ['#5e0d1b', .8], toe: ['#701827', .7], laces: ['#520b17', .8], lining: ['#dcc3a2', .4], last: '#c2a27c', insole: '#8d7663', cork: '#b08052', foam: '#8a2a38', midsole: '#64101e', seven1: '#c4a065', seven2: '#c4a065', outsole: '#2a070d' } }
 };
 export const state = { color: 'chalk', size: 42, bag: [] };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,16 +17,19 @@ const foot = s => (s / 1.5 - 1.5).toFixed(1);
 function cut(el, text = el.textContent) {
   el.textContent = ''; const sr = Object.assign(document.createElement('span'), { className: 'sr', textContent: text }); el.append(sr);
   const box = document.createElement('span'); box.ariaHidden = 'true';
-  text.trim().split(/[ \n]+/).forEach((w, i, a) => { const o = document.createElement('span'); o.className = 'w'; const n = document.createElement('span'); n.textContent = w; n.style.setProperty('--i', i); o.append(n); box.append(o, i < a.length - 1 ? ' ' : ''); }); el.append(box);
+  text.trim().split(/[ \n]+/).forEach((w, i, a) => { const o = document.createElement('span'); o.className = 'w'; const n = document.createElement('span'); n.textContent = w; n.style.setProperty('--i', i); o.append(n); box.append(o, i < a.length - 1 ? ' ' : ''); }); el.append(box); lines(el);
 }
+// a headline rises line by line: every word of a line moves together
+const lines = el => { let y = null, k = -1; el.querySelectorAll('.w').forEach(w => { if (y === null || Math.abs(w.offsetTop - y) > 4) { y = w.offsetTop; k++; } w.firstChild.style.setProperty('--i', k); }); };
+export const allLines = () => document.querySelectorAll('.cut,[data-cut]').forEach(lines);
 // Letter 3D Swap: each letter is a box with two faces
 function swap(el) {
   const t = el.textContent; el.textContent = ''; el.append(Object.assign(document.createElement('span'), { className: 'sr', textContent: t }));
   const b = document.createElement('span'); b.className = 'l3'; b.ariaHidden = 'true';
-  [...t].forEach((c, i) => { const s = document.createElement('span'); s.style.setProperty('--i', i); const f = document.createElement('i'), g = document.createElement('i'); f.textContent = g.textContent = c; s.append(f, g); b.append(s); }); el.append(b);
+  [...t].forEach((c, i) => { const s = document.createElement('span'); s.style.setProperty('--i', i); const f = document.createElement('i'), g = document.createElement('i'); f.textContent = g.textContent = c === ' ' ? '\u00a0' : c; s.append(f, g); b.append(s); }); el.append(b);
 }
 // Sliding Number: a column of digits per place
-function slide(el, str) {
+export function slide(el, str) {
   str = String(str); if (el.dataset.v === str && el.dataset.w) return; el.dataset.v = str; el.dataset.w = el.offsetWidth ? 1 : ''; let sr = $('.sr', el), n = $('.sn', el);
   if (!n) { el.textContent = ''; sr = Object.assign(document.createElement('span'), { className: 'sr' }); n = document.createElement('span'); n.className = 'sn'; n.ariaHidden = 'true'; el.append(sr, n); }
   sr.textContent = str; const shape = str.replace(/\d/g, '0');
@@ -35,39 +38,29 @@ function slide(el, str) {
   [...str].forEach((c, i) => { if (!/\d/.test(c)) return; const d = n.children[i], w = d.firstChild.children[+c].offsetWidth; d.style.setProperty('--n', c); d.style.setProperty('--w', w ? (w / fs + .004 + ls).toFixed(3) + 'em' : 'auto'); d.style.marginRight = -ls.toFixed(3) + 'em'; /* tight tracking must not cut the digit */ });
 }
 
-export function initUI({ reduced }) {
-  const root = document.documentElement, ui = { part: null, onColor() {} };
+const KIN = [[1477, 'Slept through a siege'], [1577, 'Slept through his own wedding'], [1677, 'Slept through this portrait'], [1777, 'Slept through a revolution'], [1877, 'Slept through the first telephones'], [1977, 'Slept through disco'], [2026, 'Asleep in the next room']];
+export function initUI({ reduced, goto }) {
+  const root = document.documentElement, ui = { onColor() {} };
   $$('[data-cut]').forEach(e => cut(e)); $$('[data-swap]').forEach(e => swap(e));
-  const timed = $$('[data-at]').map(e => { const [a, b] = e.dataset.at.split(' ').map(Number); return { e, a, b }; });
-  const links = $$('.nav a[data-go]'), marks = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
-
-  const nameEl = $('#cname');
-  // the step, counted
-  const caps = ['Foot still in the air', 'Heel touches the stone', 'Sole rolls flat', 'Full weight on two slants', 'Heel lifts off', 'Toe bends', 'Airborne again'];
-  const cap = $('#cap'), capN = $('#capn'); let capI = -1; slide(capN, 1);
-  // parts
-  const partB = $$('#parts button'); let manual = 0;
-  const pick = (p, m) => { if (m) manual = performance.now(); ui.part = p; partB.forEach(b => b.setAttribute('aria-pressed', b.dataset.part === p)); };
-  partB.forEach(b => { b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && pick(b.dataset.part, 1)); b.addEventListener('focus', () => pick(b.dataset.part, 1)); b.addEventListener('click', () => pick(b.dataset.part, 1)); });
-  $('#parts').addEventListener('pointerleave', () => { manual = 0; });
-
-  let tone = '', act = -1, now = -1; const acts = $$('[data-act]');
-  // keyboard: focusing something in a scene that is not on screen brings that scene
-  document.addEventListener('focusin', e => { const i = acts.indexOf(e.target.closest('[data-act]')); if (i < 0 || (i === now && !ui.away) || !root.classList.contains('gl')) return; const r = acts[i].getBoundingClientRect(); scrollTo(0, r.top + scrollY + r.height * [0, .5, .5, .4, .45, .02][i]); });
-  const ftr = $('footer');
-  ui.frame = (TT, T) => {
-    for (const x of timed) { const on = TT >= x.a && TT < x.b; if (x.on !== on) { x.on = on; x.e.classList.toggle('on', on); if (x.e === nameEl) nameEl.dataset.seen = on ? 1 : ''; } }
-    const t = T < 4.06 ? 'light' : T < 4.83 ? 'dark' : COLORS[state.color].tone; if (t !== tone) root.dataset.tone = tone = t;
-    const a = T < .9 ? 0 : Math.min(5, Math.floor(T + (T > 4.5 ? .17 : .08))); if (a !== act) { act = a; links.forEach(l => l.toggleAttribute('aria-current', +l.dataset.go === a)); root.dataset.scene = a; }
-    const w = Math.min(5, Math.floor(T)); if (w !== now) { now = w; acts.forEach((e, i) => e.classList.toggle('now', i === w)); }
-    const away = T > 5 && ftr.getBoundingClientRect().top < innerHeight * .86; if (away !== ui.away) { ui.away = away; root.classList.toggle('away', away); }
-    const u = Math.max(0, Math.min(6, (T - 1.0) / .7 * 6)), i = Math.floor(u + .25); if (i !== capI) { capI = i; slide(capN, i + 1); cap.textContent = caps[i]; }
-    if (T > 3.05 && T < 3.8) { if (performance.now() - manual > 2600 || !manual) { const k = Math.floor((T - 3.25) / .45 * 7); pick(k >= 0 && k < 7 ? partB[k].dataset.part : null); } } else if (ui.part) pick(null);
+  const beats = $$('[data-at]').map(e => { const [a, b] = e.dataset.at.split(' ').map(Number); return { e, a, b, on: e.classList.contains('on'), kids: $$('.cut, .fade, .pblur', e) }; }); ui.beats = beats;
+  const nameEl = $('#cname'), yearEl = $('#year'), deed = $('#deed'), parts = $$('#parts li'), dbEl = $('#db'), clockEl = $('#clock'), cam = $('.cam'), status = $('#status'), bar = $('#bar'), mon = $('#monitor'); slide(yearEl, 1477); slide(dbEl, 7); slide(clockEl, '6:53');
+  document.addEventListener('focusin', e => { const x = beats.find(b => b.e === e.target.closest('[data-at]')); if (x && !x.on && root.classList.contains('gl')) goto(Math.min(x.b, 109) * .5 + x.a * .5); }); // keyboard: a focused control brings its scene
+  let kin = -1, layer = -2, dbT = 0, st = '', ck = ''; const ftr = $('footer');
+  const say = (state, text) => { if (st === state + text) return; st = state + text; cam.dataset.state = state; status.textContent = text; mon.dataset.state = state; };
+  const shop = $('#choose'); ui.verdict = (peak, wakes) => { const t = wakes > 2 ? 'The whole lake heard\u00a0you' : wakes ? 'You made it, sort\u00a0of' : 'You made\u00a0it', n = Math.round(peak); if ($('#verdict').dataset.t !== t) { $('#verdict').dataset.t = t; cut($('#verdict'), t); } $('#score').textContent = wakes ? `Your loudest step was ${n} dB. He sat up ${wakes === 1 ? 'once' : wakes === 2 ? 'twice' : wakes + ' times'} and blamed the\u00a0wind.` : `Your loudest step was ${n} dB. He never heard a\u00a0thing.`; };
+  ui.frame = (T, now, q, k, l, clock, Tx = T) => {
+    for (const x of beats) { const on = Tx >= x.a && Tx < x.b; if (x.on !== on) { x.on = on; x.e.classList.toggle('on', on); } }
+    if (k !== kin && k >= 0) { kin = k; slide(yearEl, KIN[k][0]); deed.classList.remove('in'); setTimeout(() => { deed.textContent = KIN[k][1]; deed.classList.add('in'); }, kin < 0 ? 0 : 130); }
+    if (l !== layer) { layer = l; parts.forEach((p, i) => p.classList.toggle('on', i === l)); }
+    if (now - dbT > 110) { dbT = now; slide(dbEl, Math.round(q.db)); } bar.style.transform = `scaleX(${Math.min(1, q.db / 77).toFixed(3)})`; mon.classList.toggle('loud', q.db > 42); if (clock !== ck) { ck = clock; slide(clockEl, clock); }
+    if (T > 97.4) say('empty', 'Where is he?'); else if (q.awake) say('awake', 'Heard that'); else if (q.db > 40 && T < 95) say('sleep', 'Shh'); else say('sleep', q.wakes ? 'Asleep again' : 'Asleep');
+    const s = T < 100 ? 0 : 5; if (root.dataset.scene !== String(s)) root.dataset.scene = s; const edge = (ui.foot ?? 1e9) - scrollY, away = edge < innerHeight * .8; if (away !== ui.away) { ui.away = away; root.classList.toggle('away', away); } const o = Math.min(1, Math.max(0, (edge / innerHeight - 1.02) / .12)).toFixed(2); if (o !== ui.o) { ui.o = o; shop.style.opacity = o === '1.00' ? '' : o; } // the shop fades before the footer reaches it
   };
+  $('#again').addEventListener('click', () => ui.again?.());
 
   // colour, size
-  const setName = c => { nameEl.classList.remove('on'); const go = () => { cut(nameEl, COLORS[c].name); nameEl.offsetWidth; if (nameEl.dataset.seen || reduced || root.classList.contains('no-gl')) nameEl.classList.add('on'); }; reduced ? go() : setTimeout(go, 260); };
-  $$('input[name=color]').forEach(r => r.addEventListener('change', () => { state.color = r.value; ui.onColor(r.value); setName(r.value); setTimeout(() => { tone = ''; if (!root.classList.contains('no-gl')) root.dataset.tone = COLORS[r.value].tone; }, reduced ? 0 : 480); }));
+  const setName = c => { nameEl.classList.remove('on'); const go = () => { cut(nameEl, COLORS[c].name); $('#ctime').textContent = COLORS[c].when; nameEl.offsetWidth; nameEl.classList.add('on'); }; reduced ? go() : setTimeout(go, 260); };
+  $$('input[name=color]').forEach(r => r.addEventListener('change', () => { state.color = r.value; ui.onColor(r.value); setName(r.value); }));
   const footEl = $('#foot'); slide(footEl, foot(42));
   $$('input[name=size]').forEach(r => r.addEventListener('change', () => { state.size = +r.value; slide(footEl, foot(state.size)); }));
 
@@ -75,7 +68,7 @@ export function initUI({ reduced }) {
   const dlg = $('#bag'), list = $('#items'), KEY = 'sevens-bag';
   try { state.bag = (JSON.parse(localStorage.getItem(KEY)) || []).filter(x => COLORS[x.c] && x.s >= 36 && x.s <= 46 && x.q > 0); } catch {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state.bag)); } catch {} };
-  const box = $('#box'); const paintBox = c => { box.style.setProperty('--b', COLORS[c].sw); box.style.setProperty('--bi', COLORS[c].tone === 'light' ? '#0b0b0c' : '#f2efec'); $('#boxc').textContent = COLORS[c].name; $('#boxs').textContent = state.bag.at(-1)?.s ?? state.size; };
+  const box = $('#box'); const paintBox = c => { box.style.setProperty('--b', COLORS[c].sw); box.style.setProperty('--bi', c === 'chalk' ? '#0b0b0c' : '#f2efec'); $('#boxc').textContent = COLORS[c].name; $('#boxs').textContent = state.bag.at(-1)?.s ?? state.size; };
   const draw = () => {
     const n = state.bag.reduce((a, x) => a + x.q, 0); $$('[data-count]').forEach(e => { e.textContent = n; e.hidden = !n; }); $('#openbag').setAttribute('aria-label', n ? `Bag, ${n} ${n > 1 ? 'pairs' : 'pair'}` : 'Bag, empty');
     dlg.classList.toggle('empty', !n); slide($('#total'), money(n * PRICE)); paintBox(state.bag.at(-1)?.c ?? state.color);
@@ -83,7 +76,7 @@ export function initUI({ reduced }) {
   };
   const open = () => { if (!dlg.open) dlg.showModal(); draw(); spin(); };
   $('#openbag').addEventListener('click', open); $('#closebag').addEventListener('click', () => dlg.close()); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  $('#tochoose').addEventListener('click', () => dlg.close());
+  $('#tochoose').addEventListener('click', () => dlg.close()); ui.bag = open;
   $('#add').addEventListener('click', () => { const f = state.bag.find(x => x.c === state.color && x.s === state.size); f ? f.q = Math.min(9, f.q + 1) : state.bag.push({ c: state.color, s: state.size, q: 1 }); save(); rot.y = -200; rot.vy = reduced ? 0 : 420; open(); });
 
   // 3D CSS Box: spring rotation, drag to turn
@@ -93,8 +86,6 @@ export function initUI({ reduced }) {
   box.addEventListener('pointermove', e => { if (!rot.drag) return; rot.vy = (e.movementX || 0) * 30; rot.y = p0[3] + (e.clientX - p0[0]) * .6; rot.x = Math.max(-70, Math.min(30, p0[2] - (e.clientY - p0[1]) * .5)); if (reduced) cube.style.transform = `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`; });
   ['pointerup', 'pointercancel'].forEach(k => box.addEventListener(k, () => { rot.drag = 0; if (!raf) spin(); }));
 
-  // film sound
-  const film = $('#film'), snd = $('#sound'); snd.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) { film.currentTime = 0; film.play().catch(() => {}); } snd.setAttribute('aria-pressed', !film.muted); snd.querySelector('span').textContent = film.muted ? 'Turn sound on' : 'Turn sound off'; });
-  draw(); cut(nameEl, COLORS.chalk.name); root.classList.add('ui');
+  draw(); cut(nameEl, COLORS.chalk.name); nameEl.classList.add('on'); root.classList.add('ui');
   return ui;
 }

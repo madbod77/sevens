@@ -30,7 +30,7 @@ B = fx(bot)(gx)[:, None, None].astype(np.float32); T = fx(rim)(gx)[:, None, None
 smax = lambda a, b, r: np.maximum(a, b) + np.maximum(r - np.abs(a - b), 0)**2 / (4*r)
 smin = lambda a, b, r: -smax(-a, -b, r)
 # --- the seven: bar + slanted leg, both ends parallel to the leg
-yt, yi, yb, k, leg, dx = -.1140, -.1375, -.24, .80, .056, -.171
+yt, yi, yb, k, leg, dx = -.1275, -.1495, -.1935, .62, .0335, -.143   # two sevens cut right through, each lined with brass
 def poly(p):
     p = np.asarray(p, float); XY = np.stack(np.meshgrid(gx, gy, indexing='ij'), -1); best = np.full(XY.shape[:2], 1e9); ins = np.zeros(XY.shape[:2], bool)
     for a, b_ in zip(p, np.roll(p, -1, 0)):
@@ -39,22 +39,20 @@ def poly(p):
         with np.errstate(divide='ignore', invalid='ignore'): ins ^= c & (XY[...,0] < (b_[0]-a[0]) * (XY[...,1]-a[1]) / (b_[1]-a[1]) + a[0])
     return np.where(ins, -best, best).astype(np.float32)[:, :, None]
 at = lambda x0, y: x0 + k*(yt - y)           # x of a slanted line that starts at x0 on the top edge
-xo, xf = -.262, -.1015                       # outer edge of the leg, front end of the bar (on the top edge)
+xo, xf = -.262, -.152                        # outer edge of the leg, front end of the bar (on the top edge)
 seven = lambda s: [(xf+s, yt), (at(xf,yi)+s, yi), (at(xo+leg,yi)+s, yi), (at(xo+leg,yb)+s, yb), (at(xo,yb)+s, yb), (xo+s, yt)]
-hole = lambda x1, x2: [(at(x1,yi), yi), (at(x2,yi), yi), (at(x2,yb), yb), (at(x1,yb), yb)]
-rnd = lambda p, r: poly(p)  # corners are softened later by the smooth intersections
-s1, s2 = poly(seven(0)), poly(seven(dx)); h2, h1 = poly(hole(xf, xo+leg)), poly(hole(xo, xo+leg+dx))
+s1, s2 = poly(seven(0)), poly(seven(dx)); LIN = .0062
 # --- side wall: a little belly, narrower at the rim
 t = np.clip((Y - B) / (T - B), 0, 1); wall = D + .0045*np.clip(t - .55, 0, 1)**1.5*3 - .0012
 MB = B + .0245
 mid = smax(smax(wall, Y - T, .012), MB - Y, .005)
 floor = T - .036
 mid = smax(mid, -smax(D + .0225, floor - Y, .006), .004)
-cut = np.minimum(np.minimum(h1, h2), np.minimum(s1, s2) - .0009)
+cut = np.minimum(s1, s2) - LIN
 G = {}
-G['midsole'] = smax(mid, -cut, .0045)
-face = smax(wall + .0008, MB + .0006 - Y, .003)
-seg = lambda s: smax(smax(s, face, .0045), Y - (yt + .0002), .003)
+G['midsole'] = smax(mid, -cut, .002)
+face = wall - .0022                          # the brass stands a hair proud of the wall
+seg = lambda s: smax(smax(s - LIN + .0004, face, .0018), -s, .0014)
 G['seven1'], G['seven2'] = seg(s1), seg(s2)
 # --- outsole: rubber plate, a recessed ribbed top, chevron tread
 out = smax(smax(D - .0008, Y - (MB - .0006), .003), B - Y, .014)
